@@ -38,46 +38,109 @@ function EditTask({ tasks, setTasks }) {
   };
 
   return (
-    <div className="p-5 space-y-5">
+    <div className="flex flex-col h-screen">
       <Navbar title="Edit Task" showArrow={true} />
-      <input
-        type="text"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        className="
-          w-full
-          border-b
-          py-3
-          outline-none
-        "
-      />
 
-      <textarea
-        value={task}
-        onChange={(e) => setTask(e.target.value)}
-        className="
-          w-full
-          border-b
-          py-3
-          outline-none
-          h-40
-        "
-      />
+      <div className="px-4">
+        <input
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          className="
+         w-full
+      mt-6
+      mb-4
+      px-4 py-2
+      border-b-2
+      border-gray-400
+    outline-none
+    focus:border-[#9395D3]
+    transition-all
+    resize-none
+    bg-transparent
+    "
+        />
 
-      <button
-        onClick={handleSave}
-        className="
-          bg-green-500
-          text-white
-          px-5
-          py-3
-          rounded-xl
-        "
-      >
-        Save Changes
-      </button>
-      <div className=" bg-amber-200 w-32 h-32 p-6 ">
-        <h1 className=" text-amber-800 font-bold">hi</h1>
+        <textarea
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+          className="
+           w-full
+      mt-6
+      mb-4
+      px-4
+      border-b-2
+      border-gray-400
+    outline-none
+    focus:border-[#9395D3]
+    transition-all
+    resize-none
+    bg-transparent"
+        />
+      </div>
+
+      <div className="flex justify-center px-4 gap-4">
+        <button
+          onClick={handleSave}
+          className="
+            w-full 
+      bg-[#9395D3]
+      text-white
+      px-5
+      py-3
+      rounded-xl
+      
+      shadow-md
+      transition-all
+      duration-300
+      ease-in-out
+
+      hover:bg-[#7a7cbb]
+      hover:shadow-xl
+      hover:-translate-y-1
+
+      active:scale-95
+      active:translate-y-0
+
+      focus:outline-none
+      focus:ring-4
+      focus:ring-[#9395D3]/50
+      
+    "
+        >
+          Save Changes
+        </button>
+
+        <button
+          onClick={() => navigate(-1)}
+          className="
+          w-full
+      bg-[#9395D3]
+      text-white
+      px-5
+      py-3
+      rounded-xl
+      
+      shadow-md
+      transition-all
+      duration-300
+      ease-in-out
+
+      hover:bg-[#7a7cbb]
+      hover:shadow-xl
+      hover:-translate-y-1
+
+      active:scale-95
+      active:translate-y-0
+
+      focus:outline-none
+      focus:ring-4
+      focus:ring-[#9395D3]/50
+      
+    "
+        >
+          Cancel
+        </button>
       </div>
     </div>
   );
